@@ -626,7 +626,8 @@ async def handle_proposal_yes(update: Update, context: ContextTypes.DEFAULT_TYPE
                 status_text = "Ожидаем голоса"
         
         # In test mode, use 1 minute; otherwise 12 hours
-        deadline_delta = timedelta(minutes=1) if load_settings().get("test_mode") else timedelta(hours=12)
+        settings = load_settings()
+        deadline_delta = timedelta(minutes=1) if settings.get("test_mode") else timedelta(hours=settings.get("auto_confirm_hours", 12))
         sessions[chat_id]["event"]["deadline"] = (datetime.now(timezone.utc) + deadline_delta).isoformat()
 
         save_sessions(sessions)
@@ -1037,7 +1038,7 @@ async def friday_invite_job(app):
 
         try:
             # Reset event state
-            deadline_delta = timedelta(minutes=1) if settings.get("test_mode") else timedelta(hours=12)
+            deadline_delta = timedelta(minutes=1) if settings.get("test_mode") else timedelta(hours=settings.get("auto_confirm_hours", 12))
             session_data["event"] = {
                 "status": "proposed",
                 "proposal_id": None,
@@ -1374,7 +1375,8 @@ async def handle_time_text_input(update: Update, context: ContextTypes.DEFAULT_T
         sessions[group_chat_id]["event"]["status"] = "proposed"
         status_text = "Уведомил всех"
 
-    deadline_delta = timedelta(minutes=1) if settings.get("test_mode") else timedelta(hours=12)
+    settings = load_settings()
+    deadline_delta = timedelta(minutes=1) if settings.get("test_mode") else timedelta(hours=settings.get("auto_confirm_hours", 12))
     sessions[group_chat_id]["event"]["deadline"] = (datetime.now(timezone.utc) + deadline_delta).isoformat()
 
     save_sessions(sessions)

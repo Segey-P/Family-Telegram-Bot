@@ -7,5 +7,5 @@
   "auto_confirm_hours": 12,
   "call_day": "Sunday",
   "call_time": "17:00",
-  "test_mode": true
+  "test_mode": false
 }
