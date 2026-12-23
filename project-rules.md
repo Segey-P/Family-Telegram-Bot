@@ -9,7 +9,7 @@
 Every push must be preceded by `./scripts/pre-push.sh` which runs the full test suite.
 It exits non-zero on failure — treat this as a hard gate.
 
-**Workflow:** `./scripts/pre-push.sh && git push bcscout main && echo "Ready to deploy"`
+**Workflow:** `./scripts/pre-push.sh && git push origin main && echo "Ready to deploy"`
 
 ## Overrides to AGENTS.md
 
@@ -40,7 +40,7 @@ It exits non-zero on failure — treat this as a hard gate.
 ## Deploy (Production — Oracle Cloud / bcscout VM)
 ```bash
 # Full deploy: test → push → pull on server → restart service
-./scripts/pre-push.sh && git push bcscout main && \
+./scripts/pre-push.sh && git push origin main && \
   ssh bcscout "cd ~/family-telegram-bot && git pull origin main && sudo systemctl restart family-telegram-bot"
 ```
 
